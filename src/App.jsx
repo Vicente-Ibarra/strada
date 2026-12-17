@@ -8,7 +8,7 @@ const supabase = createClient(
 )
 
 const WHATSAPP = '56912345678' // cambia por tu número (569 + número, sin +)
-const INSTAGRAM_USER = 'sstrada.cl' // cambia por tu usuario real
+const INSTAGRAM_USER = 'sstrada_cl'
 const CATEGORIAS = ['TODO', 'POLERAS', 'POLERONES', 'GORROS', 'CONJUNTOS']
 const TALLAS = ['S', 'M', 'L', 'XL']
 const DIAS_NUEVO = 7
@@ -50,11 +50,13 @@ export default function App() {
       })
   }, [])
 
-  const visibles = productos.filter(
-    (p) =>
-      (categoria === 'TODO' || (p.categoria || '').toUpperCase() === categoria) &&
-      (!talla || (p.talla || '').toUpperCase() === talla)
-  )
+  const visibles = productos
+    .filter(
+      (p) =>
+        (categoria === 'TODO' || (p.categoria || '').toUpperCase() === categoria) &&
+        (!talla || (p.talla || '').toUpperCase() === talla)
+    )
+    .sort((a, b) => (a.stock <= 0) - (b.stock <= 0))
 
   return (
     <div className="app">
